@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌴 泰国海岛度假指南：皇帝岛果冻海浮潜 & 甲米山海漫游</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary-ocean: #0ea5e9;
+      --secondary-teal: #14b8a6;
+      --accent-coral: #f97316;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .dark .glass-card {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+    }
+    .day-pill.active {
+      background: #0284c7;
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+
+  <!-- Top Hero Header -->
+  <header class="relative overflow-hidden bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600 text-white shadow-lg">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-white/10 to-transparent pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 relative z-10">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-xs font-semibold tracking-wider uppercase mb-3">
+            <span>🇹🇭 2026国庆定制旅行手册</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+            <span>深圳往返直飞</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+            普吉皇帝岛果冻海浮潜 & 甲米山海漫游
+          </h1>
+          <p class="mt-2 text-sky-100 text-sm sm:text-base max-w-2xl">
+            2女1男（共3人）7天6晚专属度假方案 · 纯白沙滩离岛慢生活与海上喀斯特奇峰互补
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <div class="px-3 py-2 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 text-center">
+            <div class="text-sky-200">出行周期</div>
+            <div class="font-bold text-sm">10.01 - 10.07</div>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 text-center">
+            <div class="text-sky-200">成员构成</div>
+            <div class="font-bold text-sm">2女1男 (3人)</div>
+          </div>
+          <div class="px-3 py-2 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 text-center">
+            <div class="text-sky-200">时间配比</div>
+            <div class="font-bold text-sm">皇帝岛 50% : 甲米 50%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mt-8 flex flex-wrap gap-2 sm:gap-3 border-t border-white/20 pt-4">
+        <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn active px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 bg-white/20 hover:bg-white/30 text-white flex items-center gap-1.5">
+          <span>🌟</span> 行程总览
+        </button>
+        <button onclick="switchTab('routes')" id="tab-routes" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 bg-white/20 hover:bg-white/30 text-white flex items-center gap-1.5">
+          <span>🗺️</span> 每日路线 (D1-D7)
+        </button>
+        <button onclick="switchTab('budget')" id="tab-budget" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 bg-white/20 hover:bg-white/30 text-white flex items-center gap-1.5">
+          <span>💰</span> 预算与开销
+        </button>
+        <button onclick="switchTab('checklist')" id="tab-checklist" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 bg-white/20 hover:bg-white/30 text-white flex items-center gap-1.5">
+          <span>🎒</span> 行李清单 (可交互)
+        </button>
+        <button onclick="switchTab('tips')" id="tab-tips" class="tab-btn px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 bg-white/20 hover:bg-white/30 text-white flex items-center gap-1.5">
+          <span>⚠️</span> 避坑与安全
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="pane-overview" class="tab-pane space-y-8">
+      
+      <!-- Core Highlights Cards -->
+      <div>
+        <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2 mb-4">
+          <span class="text-sky-600">✨</span> 旅程核心亮点与 3 人定制优势
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="glass-card rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl mb-3">🤿</div>
+            <h3 class="font-bold text-slate-800 text-base mb-1">皇帝岛住岛·避峰独享果冻海</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              避开 10:30-15:00 一日游大批人潮，在清晨与黄昏独享纯白细沙 Patok Bay 与高能见度的 Siam Bay 珊瑚水下世界，与热带鱼群近距离漫游。
+            </p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center text-xl mb-3">⛰️</div>
+            <h3 class="font-bold text-slate-800 text-base mb-1">甲米喀斯特海上奇峰·莱利海滩</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              从纯海岛切换到世界级攀岩胜地莱利海滩，乘长尾船穿行石灰岩海蚀柱之间，观赏帕囊洞穴海滩震撼的世纪日落，体验天然雨林翡翠温泉。
+            </p>
+          </div>
+          <div class="glass-card rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-3">👑</div>
+            <h3 class="font-bold text-slate-800 text-base mb-1">2女1男 3人黄金配置优势</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              入住双卧室独栋泳池 Villa，平摊后人均极具性价比；全线包 7 座商务车门对门接驳 + 甲米包私人长尾船出海，时间完全自由不跟团。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick 7-Day Skeleton Table -->
+      <div class="glass-card rounded-2xl p-6 shadow-sm">
+        <h2 class="text-lg font-bold text-slate-800 mb-4 flex items-center justify-between">
+          <span>🗓️ 7天6晚 行程骨架速览 (10.01 - 10.07)</span>
+          <span class="text-xs font-normal text-slate-500">点击任意天数跳转详细路书</span>
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-100/70 text-slate-600 text-xs uppercase tracking-wider rounded-lg">
+              <tr>
+                <th class="py-3 px-4 rounded-l-lg">天数</th>
+                <th class="py-3 px-4">主要游览区域与主题</th>
+                <th class="py-3 px-4">建议住宿</th>
+                <th class="py-3 px-4 rounded-r-lg">交通方案</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="hover:bg-sky-50/50 cursor-pointer transition-colors" onclick="goToDay(1)">
+                <td class="py-3.5 px-4 font-bold text-sky-600">D1 · 10.01</td>
+                <td class="py-3.5 px-4">深圳直飞普吉 ➔ 查龙码头快艇 ➔ 登临皇帝岛 ➔ 白沙滩落日晚宴</td>
+                <td class="py-3.5 px-4 text-slate-600">皇帝岛度假村 (The Racha / Ban Raya)</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-700 text-xs">直飞 + 快艇</span></td>
+              </tr>
+              <tr class="hover:bg-sky-50/50 cursor-pointer transition-colors" onclick="goToDay(2)">
+                <td class="py-3.5 px-4 font-bold text-sky-600">D2 · 10.02</td>
+                <td class="py-3.5 px-4">皇帝岛全天浮潜 ➔ Siam Bay 岸潜 ➔ Ter Bay 深水出海 ➔ 慢节奏海岛</td>
+                <td class="py-3.5 px-4 text-slate-600">皇帝岛度假村</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-teal-100 text-teal-700 text-xs">岛上徒步 + 私人长尾船</span></td>
+              </tr>
+              <tr class="hover:bg-sky-50/50 cursor-pointer transition-colors" onclick="goToDay(3)">
+                <td class="py-3.5 px-4 font-bold text-sky-600">D3 · 10.03</td>
+                <td class="py-3.5 px-4">晨光浮潜 ➔ 快艇返航 ➔ 普吉老镇南洋骑楼 ➔ 玩春米其林 ➔ 普吉夜市</td>
+                <td class="py-3.5 px-4 text-slate-600">普吉老镇精品设计酒店 / 芭东海景</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs">快艇 + 7座专车</span></td>
+              </tr>
+              <tr class="hover:bg-sky-50/50 cursor-pointer transition-colors" onclick="goToDay(4)">
+                <td class="py-3.5 px-4 font-bold text-sky-600">D4 · 10.04</td>
+                <td class="py-3.5 px-4">跨城赴甲米 ➔ 莱利海滩秘境 ➔ 帕囊洞穴海滩 ➔ 悬崖世纪落日</td>
+                <td class="py-3.5 px-4 text-slate-600">甲米奥南四星度假村 / 莱利海滩</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-xs">跨城包车(2.5h) + 长尾船</span></td>
+              </tr>
+              <tr class="hover:bg-sky-50/50 cursor-pointer transition-colors" onclick="goToDay(5)">
+                <td class="py-3.5 px-4 font-bold text-sky-600">D5 · 10.05</td>
+                <td class="py-3.5 px-4">甲米包长尾船跳岛四岛 ➔ 塔岛奇迹沙桥 ➔ 鸡岛珊瑚浮潜 ➔ 泰式SPA</td>
+                <td class="py-3.5 px-4 text-slate-600">甲米奥南四星度假村</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 text-xs">专属包长尾船出海</span></td>
+              </tr>
+              <tr class="hover:bg-sky-50/50 cursor-pointer transition-colors" onclick="goToDay(6)">
+                <td class="py-3.5 px-4 font-bold text-sky-600">D6 · 10.06</td>
+                <td class="py-3.5 px-4">热带雨林探秘 ➔ 翡翠池天然温泉 ➔ 悬崖全景咖啡馆 ➔ 海景告别晚宴</td>
+                <td class="py-3.5 px-4 text-slate-600">甲米奥南四星度假村</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-700 text-xs">甲米本地专车包车</span></td>
+              </tr>
+              <tr class="hover:bg-sky-50/50 cursor-pointer transition-colors" onclick="goToDay(7)">
+                <td class="py-3.5 px-4 font-bold text-sky-600">D7 · 10.07</td>
+                <td class="py-3.5 px-4">超市伴手礼采购 ➔ 前往机场退税 ➔ 直飞平安返抵深圳</td>
+                <td class="py-3.5 px-4 text-slate-600">温馨的家 (深圳)</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-700 text-xs">专车送机 + 直飞航班</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Emergency & Order Quick Memo -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-4 rounded-xl bg-rose-50 border border-rose-100 text-rose-800 text-sm">
+          <div class="font-bold flex items-center gap-1.5 mb-1 text-rose-900">
+            <span>🚨</span> 泰国应急救助电话备忘
+          </div>
+          <ul class="space-y-1 text-xs text-rose-700">
+            <li>• 泰国旅游警察 (中英泰三语)：<strong>1155</strong></li>
+            <li>• 泰国报警电话：<strong>191</strong> / 急救电话：<strong>1669</strong></li>
+            <li>• 中国驻宋卡总领馆普吉领事办公室：<strong>+66-76-304180</strong></li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-xl bg-blue-50 border border-blue-100 text-blue-800 text-sm">
+          <div class="font-bold flex items-center gap-1.5 mb-1 text-blue-900">
+            <span>🧳</span> 行李轻便转场锦囊
+          </div>
+          <p class="text-xs text-blue-700 leading-relaxed">
+            皇帝岛码头需要走浮桥与涉水，建议 3 人将 28 寸大行李箱免费寄存在普吉查龙码头酒店贵宾接待处，仅携带双肩包及登机软包上岛，轻便省力！
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: ROUTES (D1 - D7) ==================== -->
+    <section id="pane-routes" class="tab-pane hidden space-y-6">
+      
+      <!-- Day Selector Navigation -->
+      <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-4">
+        <button onclick="showDay(1)" id="btn-day-1" class="day-pill active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">Day 1 登岛皇帝岛</button>
+        <button onclick="showDay(2)" id="btn-day-2" class="day-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">Day 2 果冻海浮潜</button>
+        <button onclick="showDay(3)" id="btn-day-3" class="day-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">Day 3 普吉老街夜市</button>
+        <button onclick="showDay(4)" id="btn-day-4" class="day-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">Day 4 跨城至甲米</button>
+        <button onclick="showDay(5)" id="btn-day-5" class="day-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">Day 5 四岛跳岛出海</button>
+        <button onclick="showDay(6)" id="btn-day-6" class="day-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">Day 6 翡翠池温泉</button>
+        <button onclick="showDay(7)" id="btn-day-7" class="day-pill px-3.5 py-1.5 rounded-lg text-xs sm:text-sm transition-all bg-slate-100 hover:bg-slate-200 text-slate-700">Day 7 手信归途</button>
+      </div>
+
+      <!-- Day Details Container -->
+      <div id="day-content-box" class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm">
+        <!-- Content injected dynamically via JS -->
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 3: BUDGET ==================== -->
+    <section id="pane-budget" class="tab-pane hidden space-y-8">
+      
+      <!-- Budget Big Numbers -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="glass-card rounded-2xl p-5 border-l-4 border-sky-500 shadow-sm">
+          <div class="text-xs text-slate-500 uppercase tracking-wide">3 人总预算预估</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-1">¥ 26,400</div>
+          <div class="text-xs text-emerald-600 mt-1 font-medium">约 132,000 泰铢 (THB)</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 border-l-4 border-teal-500 shadow-sm">
+          <div class="text-xs text-slate-500 uppercase tracking-wide">人均预算 (3人等额分摊)</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-teal-600 mt-1">¥ 8,800</div>
+          <div class="text-xs text-slate-500 mt-1">含直飞机票 + 独栋Villa + 包车包船</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 border-l-4 border-amber-500 shadow-sm">
+          <div class="text-xs text-slate-500 uppercase tracking-wide">包车包船人均节省</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">~35%</div>
+          <div class="text-xs text-slate-500 mt-1">3人专车门对门比挤大巴更划算</div>
+        </div>
+      </div>
+
+      <!-- Budget Breakdown Table -->
+      <div class="glass-card rounded-2xl p-6 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center justify-between">
+          <span>📊 详细分项预算表</span>
+          <span class="text-xs bg-sky-100 text-sky-800 px-2.5 py-1 rounded-full font-medium">国庆旺季参考</span>
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-100 text-slate-600 text-xs uppercase">
+              <tr>
+                <th class="py-3 px-4 rounded-l-lg">消费类目</th>
+                <th class="py-3 px-4">3人总额</th>
+                <th class="py-3 px-4">人均费用</th>
+                <th class="py-3 px-4">占比</th>
+                <th class="py-3 px-4 rounded-r-lg">配置细节与建议</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-slate-800">✈️ 深圳往返普吉直飞</td>
+                <td class="py-3.5 px-4 font-semibold text-slate-700">¥ 10,500</td>
+                <td class="py-3.5 px-4">¥ 3,500</td>
+                <td class="py-3.5 px-4"><span class="text-xs font-bold text-sky-600">40%</span></td>
+                <td class="py-3.5 px-4 text-xs text-slate-600">深圳宝安机场往返普吉直飞，航程 3.5 小时</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-slate-800">🏨 6晚高品质住宿</td>
+                <td class="py-3.5 px-4 font-semibold text-slate-700">¥ 7,500</td>
+                <td class="py-3.5 px-4">¥ 2,500</td>
+                <td class="py-3.5 px-4"><span class="text-xs font-bold text-teal-600">28%</span></td>
+                <td class="py-3.5 px-4 text-xs text-slate-600">皇帝岛海滩度假村2晚 + 普吉老镇1晚 + 甲米奥南四星海滨3晚</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-slate-800">🚐 全程接驳与包车包船</td>
+                <td class="py-3.5 px-4 font-semibold text-slate-700">¥ 2,700</td>
+                <td class="py-3.5 px-4">¥ 900</td>
+                <td class="py-3.5 px-4"><span class="text-xs font-bold text-indigo-600">10%</span></td>
+                <td class="py-3.5 px-4 text-xs text-slate-600">接送机、皇帝岛快艇、普吉-甲米跨城7座专车、甲米专属长尾船</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-slate-800">🍱 美食海鲜与热带果饮</td>
+                <td class="py-3.5 px-4 font-semibold text-slate-700">¥ 3,600</td>
+                <td class="py-3.5 px-4">¥ 1,200</td>
+                <td class="py-3.5 px-4"><span class="text-xs font-bold text-amber-600">14%</span></td>
+                <td class="py-3.5 px-4 text-xs text-slate-600">人均约 ¥170/天，含沙滩海鲜落日餐、米其林玩春与夜市美食</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-slate-800">🤿 门票、浮潜装备与SPA</td>
+                <td class="py-3.5 px-4 font-semibold text-slate-700">¥ 1,500</td>
+                <td class="py-3.5 px-4">¥ 500</td>
+                <td class="py-3.5 px-4"><span class="text-xs font-bold text-emerald-600">6%</span></td>
+                <td class="py-3.5 px-4 text-xs text-slate-600">国家公园上岛费、翡翠池门票、2小时高品质泰式古法精油SPA</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 px-4 font-bold text-slate-800">📱 电话卡与境外潜水险</td>
+                <td class="py-3.5 px-4 font-semibold text-slate-700">¥ 600</td>
+                <td class="py-3.5 px-4">¥ 200</td>
+                <td class="py-3.5 px-4"><span class="text-xs font-bold text-slate-500">2%</span></td>
+                <td class="py-3.5 px-4 text-xs text-slate-600">3张 True/AIS 8天无限流量卡 + 包含高风险水上运动的海外旅行险</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Currency Interactive Converter -->
+      <div class="glass-card rounded-2xl p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-800 mb-3 flex items-center gap-2">
+          <span>💱</span> 实时汇率换算器 (当前汇率约 1 CNY ≈ 4.9 THB)
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">人民币金额 (CNY / ¥)</label>
+            <input type="number" id="input-cny" value="100" oninput="convertCnyToThb()" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">折合泰铢金额 (THB / ฿)</label>
+            <input type="number" id="input-thb" value="490" oninput="convertThbToCny()" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm">
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 4: INTERACTIVE CHECKLIST ==================== -->
+    <section id="pane-checklist" class="tab-pane hidden space-y-6">
+      
+      <!-- Progress Bar Card -->
+      <div class="glass-card rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm font-bold text-slate-800 flex items-center gap-2">
+            <span>🎒</span> 行李打包准备进度
+          </span>
+          <span id="pack-counter" class="text-xs font-bold text-sky-600">已打包 0 / 24 件</span>
+        </div>
+        <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden">
+          <div id="pack-progress" class="bg-gradient-to-r from-sky-500 to-teal-500 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="mt-2 text-right">
+          <button onclick="resetPacking()" class="text-xs text-slate-400 hover:text-rose-500 transition-colors underline">重置所有勾选</button>
+        </div>
+      </div>
+
+      <!-- Checklist Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        
+        <!-- Category 1 -->
+        <div class="glass-card rounded-2xl p-5 shadow-sm">
+          <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2 mb-3 text-sky-700">
+            <span>🪪</span> 1. 核心证件与必备资金
+          </h4>
+          <div class="space-y-2.5 text-xs text-slate-700">
+            <label class="flex items-center gap-2 cursor-pointer hover:text-sky-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-sky-600 focus:ring-sky-500" onchange="updatePackProgress()">
+              <span>护照原件（有效期 6 个月以上，且有空白签注页）</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-sky-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-sky-600 focus:ring-sky-500" onchange="updatePackProgress()">
+              <span>往返机票确认单电子版 / 打印件（入境抽查）</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-sky-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-sky-600 focus:ring-sky-500" onchange="updatePackProgress()">
+              <span>全程酒店确认单（英文版）</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-sky-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-sky-600 focus:ring-sky-500" onchange="updatePackProgress()">
+              <span>VISA / MasterCard 信用卡（酒店预授权押金）</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-sky-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-sky-600 focus:ring-sky-500" onchange="updatePackProgress()">
+              <span>泰铢现金 10,000~15,000 泰铢（长尾船小费与夜市备用）</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Category 2 -->
+        <div class="glass-card rounded-2xl p-5 shadow-sm">
+          <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2 mb-3 text-teal-700">
+            <span>🤿</span> 2. 核心浮潜与涉水装备 (重点!)
+          </h4>
+          <div class="space-y-2.5 text-xs text-slate-700">
+            <label class="flex items-center gap-2 cursor-pointer hover:text-teal-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-teal-600 focus:ring-teal-500" onchange="updatePackProgress()">
+              <span><strong>长袖水母衣 / 连体浮潜服</strong>（防紫外线暴晒+防水母螫刺）</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-teal-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-teal-600 focus:ring-teal-500" onchange="updatePackProgress()">
+              <span><strong>珊瑚防滑潜水袜 / 涉水鞋</strong>（防踩碎珊瑚与黑海胆扎脚）</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-teal-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-teal-600 focus:ring-teal-500" onchange="updatePackProgress()">
+              <span><strong>全干式呼吸管 + 潜水面镜</strong>（自带贴身硅胶咬嘴更卫生）</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-teal-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-teal-600 focus:ring-teal-500" onchange="updatePackProgress()">
+              <span><strong>专业防水桶包 (10L~20L)</strong>（乘快艇/长尾船保护相机干衣）</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-teal-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-teal-600 focus:ring-teal-500" onchange="updatePackProgress()">
+              <span>专业气囊防水手机袋（水下拍照不进水）</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Category 3 -->
+        <div class="glass-card rounded-2xl p-5 shadow-sm">
+          <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2 mb-3 text-amber-700">
+            <span>👗</span> 3. 衣物穿搭 (2女1男专属)
+          </h4>
+          <div class="space-y-2.5 text-xs text-slate-700">
+            <label class="flex items-center gap-2 cursor-pointer hover:text-amber-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-amber-600 focus:ring-amber-500" onchange="updatePackProgress()">
+              <span>女生：2~3 套高饱和亮色泳衣 / 浪漫海岛风印花长裙</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-amber-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-amber-600 focus:ring-amber-500" onchange="updatePackProgress()">
+              <span>男生：2~3 条速干沙滩短裤 + 透气亚麻衬衫</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-amber-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-amber-600 focus:ring-amber-500" onchange="updatePackProgress()">
+              <span><strong>过膝长裤/过膝长裙</strong>（查龙寺等泰国寺庙要求不露膝不露肩）</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-amber-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-amber-600 focus:ring-amber-500" onchange="updatePackProgress()">
+              <span>遮阳草帽 / 偏光墨镜 (UV400) / 晴雨两用折叠伞</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-amber-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-amber-600 focus:ring-amber-500" onchange="updatePackProgress()">
+              <span>速干超细纤维旅行浴巾（出水后防海风着凉）</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Category 4 -->
+        <div class="glass-card rounded-2xl p-5 shadow-sm">
+          <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2 mb-3 text-emerald-700">
+            <span>🧴</span> 4. 防护洗护与应急常备药
+          </h4>
+          <div class="space-y-2.5 text-xs text-slate-700">
+            <label class="flex items-center gap-2 cursor-pointer hover:text-emerald-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" onchange="updatePackProgress()">
+              <span><strong>海洋友好型防晒霜 (Reef-Safe SPF50+)</strong>（严禁破坏珊瑚成分）</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-emerald-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" onchange="updatePackProgress()">
+              <span><strong>特效晕船药</strong>（登快艇前 30 分钟服用，防浪颠簸）</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-emerald-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" onchange="updatePackProgress()">
+              <span>肠胃药（蒙脱石散/黄连素，应对冷饮生鲜海鲜）</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-emerald-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" onchange="updatePackProgress()">
+              <span>防水创口贴 + 碘伏棉棒（珊瑚礁轻微划伤急救）</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer hover:text-emerald-600">
+              <input type="checkbox" class="pack-chk w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" onchange="updatePackProgress()">
+              <span>芦荟晒后修护胶 + 泰国 Soffell 驱蚊水</span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 5: TIPS ==================== -->
+    <section id="pane-tips" class="tab-pane hidden space-y-6">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        
+        <!-- Tip 1 -->
+        <div class="glass-card rounded-2xl p-5 border-t-4 border-rose-500 shadow-sm">
+          <div class="font-bold text-slate-800 text-sm flex items-center gap-2 mb-2">
+            <span class="text-rose-500">🚫</span> 皇帝岛海洋保护红线与海胆安全
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed space-y-1">
+            <strong>严禁踩踏与触摸珊瑚</strong>：泰国海洋法规极严格，触摸海龟、海星或踩踏活珊瑚最高可处巨额罚金乃至起诉拘留。<br>
+            <strong>防范黑海胆</strong>：皇帝岛岩石边缘密布刺冠海胆，浮潜时务必保持身体水平，严禁在看不清水底的深色暗礁盲目站立，务必穿潜水袜。
+          </p>
+        </div>
+
+        <!-- Tip 2 -->
+        <div class="glass-card rounded-2xl p-5 border-t-4 border-sky-500 shadow-sm">
+          <div class="font-bold text-slate-800 text-sm flex items-center gap-2 mb-2">
+            <span class="text-sky-500">🚤</span> 快艇选座防颠簸秘籍
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            前往皇帝岛的快艇如果遇浪，船头会频繁抛空腾起，颠簸剧烈易伤腰；<strong>全船最平稳的位置是船尾最靠近马达的后两排</strong>！容易晕船的女生务必坐在船后排，并在开船前半小时服下晕船药。
+          </p>
+        </div>
+
+        <!-- Tip 3 -->
+        <div class="glass-card rounded-2xl p-5 border-t-4 border-amber-500 shadow-sm">
+          <div class="font-bold text-slate-800 text-sm flex items-center gap-2 mb-2">
+            <span class="text-amber-500">🚕</span> 普吉与甲米打车防宰
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            拒绝普吉机场出口主动拉客的热情司机，价格通常翻倍。建议手机安装 <strong>Bolt</strong> 或 <strong>Grab</strong> App，在线叫车明码标价，绑定国内信用卡即可直接扣款，省去用泰铢找零的繁琐。
+          </p>
+        </div>
+
+        <!-- Tip 4 -->
+        <div class="glass-card rounded-2xl p-5 border-t-4 border-teal-500 shadow-sm">
+          <div class="font-bold text-slate-800 text-sm flex items-center gap-2 mb-2">
+            <span class="text-teal-500">💵</span> 泰国小费礼仪常识
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <strong>切勿使用硬币给小费</strong>（硬币在当地传统用于施舍乞丐）。酒店提行李 20~50 泰铢纸币，客房清扫每日在枕头下留 20~50 泰铢，长尾船专属船长或包车司机服务好可给 100~200 泰铢纸币。
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-slate-200 py-6 text-center text-xs text-slate-400">
+    <p>🌴 旅途星辰 · 2026 国庆泰国定制专属手册 | 祝 3 人拥有一个阳光明媚的果冻海假期</p>
+  </footer>
+
+  <!-- Script for Interactivity -->
+  <script>
+    // Tab switching
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      
+      const pane = document.getElementById('pane-' + tabId);
+      const btn = document.getElementById('tab-' + tabId);
+      if (pane) pane.classList.remove('hidden');
+      if (btn) btn.classList.add('active');
+    }
+
+    function goToDay(dayNum) {
+      switchTab('routes');
+      showDay(dayNum);
+    }
+
+    // Days database
+    const daysData = {
+      1: {
+        title: "Day 1: 深圳直飞普吉 ➔ 查龙码头快艇 ➔ 登临皇帝岛",
+        tag: "安达曼海启程",
+        hotel: "皇帝岛度假村 (The Racha / Ban Raya Resort)",
+        schedule: [
+          { time: "07:00 - 12:30", title: "深圳直飞普吉 (SZX ➔ HKT)", desc: "搭乘直飞航班约 3.5 小时抵普吉，持中国护照办理免签入境。", tag: "跨国交通" },
+          { time: "12:30 - 14:00", title: "7座专车直奔查龙码头 (Chalong Pier)", desc: "大行李箱免费寄存在查龙码头酒店接待处，3人轻装携带双肩包及登机包备好上岛。", tag: "行李锦囊" },
+          { time: "14:00 - 15:00", title: "快艇横渡安达曼海至皇帝岛", desc: "航程约 35~45 分钟，渐变薄荷绿与宝石蓝的果冻海映入眼帘。", tag: "快艇出海" },
+          { time: "15:00 - 17:30", title: "办理入住 & 独栋泳池 Villa 休憩", desc: "3人入住双卧室别墅，换上海滩度假装，享受私人泳池与海岛慢时光。", tag: "海岛入住" },
+          { time: "17:30 - 21:00", title: "Patok Bay 落日漫步与迎宾海鲜晚餐", desc: "一日游游客退去后的专属白沙滩，在海边品尝冬阴功、烤大虾与芒果糯米饭。", tag: "落日晚宴" }
+        ]
+      },
+      2: {
+        title: "Day 2: 皇帝岛全天水上探险 ➔ 果冻海浮潜 ➔ 避峰慢时光",
+        tag: "高能浮潜日",
+        hotel: "皇帝岛度假村",
+        schedule: [
+          { time: "08:30 - 11:30", title: "Siam Bay 浅滩岸潜看小丑鱼", desc: "清晨水下能见度高达 20 米，离岸十几米即可观察珊瑚群、小丑鱼与蓝海星。", tag: "晨间浮潜" },
+          { time: "12:00 - 14:30", title: "地道海岛午餐 & 避开正午烈日", desc: "品尝打抛猪肉饭与鲜椰汁，回 Villa 吹空调小憩或树荫下闲聊。", tag: "午间休整" },
+          { time: "14:30 - 17:00", title: "包长尾船赴 Ter Bay 深水浮潜", desc: "3人包船前往水深 4~8 米的清澈海域，与成群大型热带鱼共游，探寻软珊瑚生态。", tag: "包船深潜" },
+          { time: "17:30 - 20:30", title: "The Racha 悬崖日落酒吧 & 烛光晚餐", desc: "点一杯特调饮品坐观晚霞将海面染红，享用泰南海鲜烧烤。", tag: "晚霞浪漫" }
+        ]
+      },
+      3: {
+        title: "Day 3: 晨光浮潜 ➔ 快艇返普吉 ➔ 普吉老镇骑楼漫步 ➔ 夜市狂欢",
+        tag: "海岛切换南洋街区",
+        hotel: "普吉老镇设计酒店 或 芭东海景",
+        schedule: [
+          { time: "08:00 - 10:30", title: "清晨最后一次沙滩漫步 & 退房", desc: "在静谧海滩拍下最后一组氛围大片，办理退房手续。", tag: "离岛准备" },
+          { time: "11:00 - 12:00", title: "快艇返航查龙码头 & 取大行李", desc: "在码头取回寄存的大号行李箱，专车已在码头迎候。", tag: "专车接驳" },
+          { time: "12:30 - 15:30", title: "普吉老镇中葡骑楼打卡 & 玩春米其林午餐", desc: "漫步他朗路彩色街区，品尝米其林必比登推荐 One Chun 蟹肉黄咖喱米线。", tag: "南洋风情" },
+          { time: "16:00 - 17:30", title: "查龙寺祈福 (需着过膝装) 或 神仙半岛", desc: "参拜庄严瑰丽的泰式佛塔，或在最南端眺望浩瀚印度洋海岸线。", tag: "文化地标" },
+          { time: "18:30 - 21:30", title: "沉浸普吉大夜市美食", desc: "火山排骨、香蕉煎饼、泰式炒河粉与手标泰奶，感受浓浓市井烟火气。", tag: "夜市大赏" }
+        ]
+      },
+      4: {
+        title: "Day 4: 跨城前往甲米 ➔ 莱利海滩喀斯特秘境 ➔ 悬崖落日",
+        tag: "海上桂林奇峰",
+        hotel: "甲米奥南四星海边度假村",
+        schedule: [
+          { time: "09:30 - 12:30", title: "7座专车跨城至甲米奥南 (车程约2.5h)", desc: "穿越攀牙湾山海走廊，两旁喀斯特奇峰耸立，门对门直达甲米酒店。", tag: "舒适包车" },
+          { time: "13:00 - 15:00", title: "奥南海滩乘特色长尾船赴莱利海滩", desc: "单程仅 15 分钟，进入被巨大石灰岩悬崖环抱的世外桃源莱利海滩。", tag: "秘境登岛" },
+          { time: "15:00 - 17:30", title: "帕囊洞穴海滩探秘 & 透明皮划艇", desc: "海面矗立巨型海蚀孤峰，近距离仰望世界级岩壁攀岩高手的极限挑战。", tag: "海蚀奇观" },
+          { time: "17:30 - 19:30", title: "莱利西海滩观赏壮美世纪落日", desc: "全泰公认最美日落之一，余晖将石灰岩壁染为耀眼的金红色。", tag: "黄金落日" },
+          { time: "20:00 - 22:00", title: "返回奥南品尝泰式咖喱炒青蟹", desc: "在奥南街头挑选口碑海鲜排档，享受美味晚餐。", tag: "甲米风味" }
+        ]
+      },
+      5: {
+        title: "Day 5: 甲米私人长尾船出海四岛 ➔ 塔岛奇迹沙桥 ➔ 泰式SPA",
+        tag: "包船跳岛巡礼",
+        hotel: "甲米奥南四星海边度假村",
+        schedule: [
+          { time: "08:30 - 10:30", title: "专属包船赴塔岛·观赏摩西分海奇观", desc: "退潮时塔岛与莫岛之间浮现雪白的一线沙滩，可涉足在两岛间漫步。", tag: "一线沙滩" },
+          { time: "10:30 - 12:30", title: "鸡岛标志奇石打卡 & 珊瑚森林浮潜", desc: "探寻生机盎然的珊瑚水下花园，成群热带鱼与海葵尼莫清晰可见。", tag: "二次浮潜" },
+          { time: "12:30 - 15:00", title: "波达岛白沙滩树荫野餐午餐", desc: "明信片主角孤帆石背景前漫步，享用新鲜菠萝与冰镇饮品。", tag: "沙滩野餐" },
+          { time: "16:30 - 18:30", title: "2小时正宗泰式古法草本热敷 SPA", desc: "3人前往奥南知名会馆做全身精油按摩，彻底释放双日水上运动疲劳。", tag: "舒缓按摩" },
+          { time: "19:00 - 21:30", title: "奥南地标海滨夜市听现场乐队", desc: "海边夜市吹着晚风，品尝特色小吃并欣赏 Live Band 演出。", tag: "海边夜生活" }
+        ]
+      },
+      6: {
+        title: "Day 6: 热带雨林秘境 ➔ 翡翠池热矿泉 ➔ 悬崖全景咖啡 ➔ 告别宴",
+        tag: "陆地自然奇境",
+        hotel: "甲米奥南四星海边度假村",
+        schedule: [
+          { time: "09:00 - 12:30", title: "探秘翡翠池 (Emerald Pool / Sa Morakot)", desc: "穿过雨林栈道，池水因富含矿物质在阳光下呈现天然晶莹琉璃色，池中畅泳。", tag: "雨林翡翠泉" },
+          { time: "12:30 - 14:00", title: "温泉瀑布天然水疗 & 丛林简餐", desc: "在阶梯式天然地热温泉瀑布中享受温润矿泉滋养。", tag: "天然地热" },
+          { time: "15:30 - 17:30", title: "山顶悬崖咖啡馆 360° 俯瞰喀斯特峰林", desc: "在全景露台点一杯泰茶冰饮，合影留念，记录泰南山海的壮丽画卷。", tag: "全景大片" },
+          { time: "18:30 - 21:30", title: "告别晚宴：悬崖海景落日餐厅 (The Hilltop)", desc: "举杯庆祝愉快的 3 人海岛之旅，在最后一抹晚霞中细数旅行点滴。", tag: "奢华晚宴" }
+        ]
+      },
+      7: {
+        title: "Day 7: 伴手礼选购 ➔ 专车直达机场 ➔ 退税并平安返抵深圳",
+        tag: "圆满返程",
+        hotel: "温馨的家 (深圳)",
+        schedule: [
+          { time: "09:00 - 11:30", title: "Big C 超市与 7-11 特产扫货", desc: "选购手标泰茶包、小老板海苔、芒果干、卧佛青草膏与八仙鼻通。", tag: "伴手礼采购" },
+          { time: "12:00 - 14:30", title: "专车接驳赴普吉机场 / 甲米机场", desc: "包车约 2 小时直达普吉国际机场，准备登机。", tag: "专车送机" },
+          { time: "15:00 以后", title: "办理退税 ➔ 登机直飞 ➔ 抵达深圳宝安机场", desc: "顺利通过海关，当晚平安返抵深圳，结束精彩充实的海岛假期！", tag: "顺利归家" }
+        ]
+      }
+    };
+
+    function showDay(num) {
+      document.querySelectorAll('.day-pill').forEach(p => p.classList.remove('active'));
+      const btn = document.getElementById('btn-day-' + num);
+      if (btn) btn.classList.add('active');
+
+      const data = daysData[num];
+      if (!data) return;
+
+      let schedHtml = '';
+      data.schedule.forEach(s => {
+        schedHtml += `
+          <div class="relative pl-6 sm:pl-8 pb-6 border-l-2 border-sky-200 last:border-l-0 last:pb-0">
+            <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-sky-500 border-2 border-white shadow-sm"></div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="text-xs font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-100">${s.time}</span>
+              <span class="text-xs font-medium text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-100">${s.tag}</span>
+            </div>
+            <h4 class="text-sm font-bold text-slate-800">${s.title}</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${s.desc}</p>
+          </div>
+        `;
+      });
+
+      document.getElementById('day-content-box').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-teal-600 bg-teal-50 px-2.5 py-1 rounded-full border border-teal-100">${data.tag}</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 mt-1">${data.title}</h3>
+          </div>
+          <div class="text-xs text-slate-500">
+            <span class="font-medium text-slate-700">推荐住宿：</span> ${data.hotel}
+          </div>
+        </div>
+        <div class="mt-4">
+          ${schedHtml}
+        </div>
+      `;
+    }
+
+    // Currency calculation
+    const rate = 4.9;
+    function convertCnyToThb() {
+      const cny = parseFloat(document.getElementById('input-cny').value) || 0;
+      document.getElementById('input-thb').value = Math.round(cny * rate);
+    }
+    function convertThbToCny() {
+      const thb = parseFloat(document.getElementById('input-thb').value) || 0;
+      document.getElementById('input-cny').value = Math.round(thb / rate);
+    }
+
+    // Packing checkbox system with localStorage
+    function updatePackProgress() {
+      const chks = document.querySelectorAll('.pack-chk');
+      let checkedCount = 0;
+      const states = [];
+      chks.forEach((c, idx) => {
+        if (c.checked) checkedCount++;
+        states.push(c.checked);
+      });
+      const total = chks.length;
+      const pct = Math.round((checkedCount / total) * 100);
+      document.getElementById('pack-progress').style.width = pct + '%';
+      document.getElementById('pack-counter').innerText = `已装箱 ${checkedCount} / ${total} 件 (${pct}%)`;
+
+      try {
+        localStorage.setItem('thailand_pack_states', JSON.stringify(states));
+      } catch (e) {}
+    }
+
+    function resetPacking() {
+      document.querySelectorAll('.pack-chk').forEach(c => c.checked = false);
+      updatePackProgress();
+    }
+
+    function loadPackingStates() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('thailand_pack_states') || '[]');
+        const chks = document.querySelectorAll('.pack-chk');
+        if (saved.length === chks.length) {
+          chks.forEach((c, idx) => c.checked = !!saved[idx]);
+        }
+      } catch (e) {}
+      updatePackProgress();
+    }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      showDay(1);
+      loadPackingStates();
+    });
+  </script>
+</body>
+</html>
